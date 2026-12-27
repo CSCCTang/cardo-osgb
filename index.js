@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { PanelServer } from './panel/server.js'
 
 export const name = 'cardo-osgb'
-export const inject = ['skills']
+export const inject = ['skills', 'commands']
 
 const skillDir = join(dirname(fileURLToPath(import.meta.url)), 'skills', 'cardo-osgb')
 
@@ -50,5 +50,28 @@ export function apply(ctx) {
       await panel.stop()
     }
   }, 'cardo-osgb: panel')
+
+  // ---- slash 命令：/pkgname 打开面板（照 tcsensen）----
+  ctx.effect(() => ctx.commands.register({
+    name: 'cardo-osgb',
+    description: '打开 低空解析 前端面板（只监听 127.0.0.1，链接 15 分钟内有效）',
+    handler: async () => {
+      const panel = globalThis[PANEL]
+      if (panel === undefined) {
+        return { kind: 'error', text: '低空解析 面板未启动（可能是端口占用）。插件本身可用，请用 skill 直接跑流水线。' }
+      }
+      const link = panel.issue()
+      return {
+        kind: 'success',
+        text: [
+          '低空解析 面板已生成（15 分钟内有效）：',
+          '',
+          `[打开 低空解析 面板](${link})`,
+          '',
+          '令牌只用于本次面板会话，不会被记录或转发。',
+        ].join('\n'),
+      }
+    },
+  }), 'cardo-osgb: command')
 
 }
