@@ -1,6 +1,6 @@
 {
   "name": "cardo-osgb",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Cardo 低空解析流水线：OSGB 转 3D Tiles、模型体检与现状指标。",
   "type": "module",
   "main": "index.js",
@@ -21,7 +21,7 @@
   ],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-rc.5 <0.4.0"
+    "dsh": ">=0.2.2-rc.5 <0.5.0"
   },
   "dsh": {
     "manifestVersion": 1,
